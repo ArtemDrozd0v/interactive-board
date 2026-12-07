@@ -2,6 +2,8 @@
 
 Схема для Ubuntu и сервера с 2 ГБ памяти: Caddy принимает запросы на `salzu.space`, приложение работает во внутренней Docker-сети, PostgreSQL хранит данные в отдельном томе. Код обновляется через Git. На сервере достаточно Docker Engine с Compose plugin, Git и OpenSSL; Java и Maven устанавливаются внутри образа.
 
+Сборочный образ закреплён на Java 21 с Ubuntu 24.04 LTS (`eclipse-temurin:21-jdk-noble`), чтобы обновление базовой Ubuntu не меняло совместимость сборки с ядром VPS.
+
 ## 1. Отправить код с компьютера
 
 В проекте уже настроен `origin`: `https://github.com/ArtemDrozd0v/interactive-board.git`, текущая ветка `master`. Репозиторий должен существовать в GitHub; для закрытого проекта выберите Private.

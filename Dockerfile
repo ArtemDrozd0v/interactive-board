@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM eclipse-temurin:21-jdk AS build
+FROM eclipse-temurin:21-jdk-noble AS build
 WORKDIR /workspace/backend
 ENV MAVEN_OPTS="-Xmx384m -XX:MaxMetaspaceSize=192m"
 COPY backend/pom.xml backend/mvnw ./
