@@ -1,0 +1,119 @@
+.zoom {
+  position: absolute;
+  bottom: 23px;
+  right: 26px;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #e1e6da;
+  border-radius: 10px;
+  padding: 5px;
+  box-shadow: 0 3px 14px #263c3608;
+}
+.zoom button {
+  background: none;
+  border: 0;
+  padding: 8px 12px;
+  font-size: 15px;
+}
+.zoom #zoom-value {
+  font-size: 11px;
+  min-width: 58px;
+}
+.zoom span {
+  height: 18px;
+  width: 1px;
+  background: #e1e7dc;
+}
+#toast {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  background: #294c3b;
+  color: white;
+  border-radius: 10px;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+#toast.visible {
+  opacity: 1;
+}
+.navigation-panel {
+  position: absolute;
+  z-index: 3;
+  right: 26px;
+  bottom: 91px;
+  width: 232px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100vh - 200px);
+}
+.bookmarks {
+  background: #ffffffed;
+  border: 1px solid #e1e6da;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px #263c3608;
+}
+.bookmarks {
+  padding: 14px;
+  overflow: auto;
+}
+.bookmarks summary {
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  font-weight: 700;
+}
+#bookmark-list {
+  max-height: 210px;
+  overflow: auto;
+  margin-top: 12px;
+}
+#bookmark-list:empty {
+  display: none;
+}
+.empty-message {
+  color: #78877a;
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 8px 0;
+}
+.bookmark-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border-top: 1px solid #edf0e8;
+  padding: 5px 0;
+}
+.bookmark-row button {
+  border: 0;
+  background: transparent;
+  padding: 5px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+.bookmark-row button:hover {
+  background: #ffffff;
+}
+.bookmark-go {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bookmark-name {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 5px;
+  font-size: 14px;
+  border: 1px solid #9da7b0;
+  border-radius: 3px;
+}

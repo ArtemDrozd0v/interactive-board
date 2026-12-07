@@ -1,0 +1,13 @@
+CREATE TABLE accounts (
+    id UUID PRIMARY KEY,
+    email VARCHAR(254) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL
+);
+
+CREATE TABLE boards (
+    owner_id UUID PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+    content TEXT NOT NULL,
+    revision BIGINT NOT NULL DEFAULT 0,
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL
+);

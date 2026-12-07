@@ -1,0 +1,140 @@
+.card-header > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.card-header .actions {
+  flex-shrink: 0;
+  gap: 0;
+}
+.actions button[aria-pressed='true'] {
+  opacity: 1;
+  color: #405c78;
+}
+.card-content {
+  min-height: 0;
+}
+.metadata-summary {
+  flex-shrink: 0;
+  text-align: left;
+  margin: 0;
+  padding: 5px 19px 9px;
+  border: 0;
+  background: transparent;
+  font-size: 10px;
+  color: #61766b;
+}
+.metadata-summary:hover {
+  text-decoration: underline;
+}
+.widget-metadata {
+  padding: 4px 19px 12px;
+  flex-shrink: 0;
+}
+.widget-metadata[hidden] {
+  display: none;
+}
+.widget-metadata label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  margin-bottom: 7px;
+}
+.widget-metadata input {
+  min-width: 0;
+  width: 130px;
+  padding: 4px;
+  font-size: 11px;
+  border: 1px solid #b8c5b6;
+  border-radius: 5px;
+  background: #ffffffa0;
+}
+.widget-metadata button {
+  border: 0;
+  background: transparent;
+  padding: 3px 5px;
+}
+.card .widget-description {
+  flex: none;
+  height: 48px;
+  padding: 5px 7px;
+  font-size: 11px;
+  line-height: 1.5;
+  background: #ffffff80;
+  border: 1px solid #c2cec0;
+  border-radius: 5px;
+  color: inherit;
+}
+.card.note .note-text {
+  flex: none;
+  min-height: 64px;
+  overflow: hidden;
+  padding-bottom: 20px;
+}
+.card.note .resize {
+  cursor: ew-resize;
+}
+.image .card-content > img {
+  object-fit: contain;
+}
+.image .card-content {
+  flex: 1 1 0;
+}
+.calendar,
+.day {
+  background: #fff;
+}
+.calendar {
+  min-width: 290px;
+  min-height: 380px;
+}
+.calendar-content {
+  display: flex;
+  flex-direction: column;
+  padding: 0 14px 14px;
+}
+.day-date-label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 10px;
+  margin: 6px 0 14px;
+}
+.day-date {
+  border: 1px solid #d0dacb;
+  border-radius: 6px;
+  padding: 7px;
+  color: inherit;
+  background: #f6f8f2;
+  font-size: 12px;
+}
+.day-entry {
+  padding: 11px 0;
+  border-top: 1px solid #e5eadf;
+}
+.day-link {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #405c78;
+  overflow-wrap: anywhere;
+}
+.day-link:hover {
+  text-decoration: underline;
+}
+.day-description {
+  margin: 5px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #798779;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

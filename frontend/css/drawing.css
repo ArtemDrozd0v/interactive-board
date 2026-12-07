@@ -1,0 +1,151 @@
+#world {
+  z-index: 1;
+}
+.tools,
+.zoom {
+  z-index: 3;
+}
+#toast {
+  z-index: 6;
+}
+.card.selected {
+  z-index: 2;
+}
+#ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  touch-action: none;
+}
+#ink:focus {
+  outline: none;
+}
+#viewport[data-draw-tool='pen'] #ink,
+#viewport[data-draw-tool='eraser'] #ink {
+  pointer-events: auto;
+  cursor: none;
+}
+#viewport.ink-pan #ink {
+  pointer-events: none;
+}
+#brush-cursor {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  border: 1px solid;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px #ffffffb0;
+}
+#brush-cursor[hidden] {
+  display: none;
+}
+.tools {
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+}
+.tools button[aria-pressed='true'] {
+  background: #e8efe1;
+  font-weight: 700;
+}
+.tools button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#drawing-settings {
+  position: absolute;
+  z-index: 4;
+  top: 94px;
+  right: 26px;
+  width: 280px;
+  background: #fff;
+  border: 1px solid #e0e6dc;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px #292d3210;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  font-size: 12px;
+}
+#drawing-settings[hidden] {
+  display: none;
+}
+#drawing-tool-name {
+  grid-column: 1 / -1;
+}
+#drawing-settings label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#brush-color-label {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+}
+#brush-color-label[hidden] {
+  display: none;
+}
+#brush-color {
+  width: 42px;
+  height: 28px;
+  border: 1px solid #dae2d5;
+  padding: 2px;
+  background: none;
+  border-radius: 5px;
+}
+#brush-size {
+  grid-column: 1;
+  width: 100%;
+  accent-color: #46765e;
+}
+#brush-size-value {
+  grid-column: 2;
+  align-self: center;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 750px) {
+  .tools {
+    max-height: calc(100vh - 110px);
+  }
+  #drawing-settings {
+    top: 76px;
+    right: 12px;
+    width: 240px;
+  }
+}
+.card.drawing-object {
+  min-width: 1px;
+  min-height: 1px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  cursor: grab;
+}
+.drawing-svg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.drawing-object .resize {
+  display: none;
+}
+.drawing-object.selected .resize {
+  display: block;
+  background: white;
+  border: 1px solid #54806b;
+  width: 12px;
+  height: 12px;
+  right: -6px;
+  bottom: -6px;
+}
+.drawing-object.selected .resize::after {
+  display: none;
+}

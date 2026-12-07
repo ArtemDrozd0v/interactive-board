@@ -1,0 +1,17 @@
+.git
+.idea
+.vscode
+.env
+.env.*
+**/application-local.properties
+**/*.local.properties
+**/target
+**/node_modules
+backend/src/test
+tests
+deploy
+backups
+.local-backup
+*.log
+*.dump
+*.backup

@@ -1,10 +1,274 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Salzu Board</title>
+    <link rel="stylesheet" href="vendor/flatpickr/flatpickr.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
 
-</body>
+  <body class="auth-pending">
+    <section id="auth-screen" class="auth-screen" aria-label="Вход в Salzu Board">
+      <div class="auth-card">
+        <a class="brand" href="/" aria-label="Salzu Board"><span>Salzu Board</span></a>
+        <h1>Ваша личная доска</h1>
+        <p id="auth-loading" role="status">Открываем доску…</p>
+        <div id="auth-tabs" class="auth-tabs" aria-label="Способ входа" hidden>
+          <button type="button" data-auth-mode="login" aria-pressed="true">Вход</button>
+          <button type="button" data-auth-mode="register" aria-pressed="false">Регистрация</button>
+        </div>
+        <form id="auth-form" class="auth-form" hidden>
+          <label for="auth-email">Почта</label>
+          <input id="auth-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+          <label for="auth-password">Пароль</label>
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" maxlength="128" required />
+          <div id="auth-confirm" class="auth-confirm" hidden>
+            <label for="auth-password-confirm">Повторите пароль</label>
+            <input id="auth-password-confirm" name="passwordConfirm" type="password" autocomplete="new-password" maxlength="128" />
+          </div>
+          <button id="auth-submit" class="auth-submit" type="submit">Войти</button>
+        </form>
+        <p id="auth-error" class="auth-error" role="alert" aria-live="polite"></p>
+        <button id="auth-retry" type="button" class="auth-submit" hidden>Попробовать снова</button>
+      </div>
+    </section>
+    <header>
+      <a class="brand" href="#" aria-label="Salzu Board">
+        <span>Salzu Board</span>
+      </a>
+      <span class="divider"></span>
+      <input id="board-title" value="Моя доска" maxlength="500" aria-label="Название доски" />
+
+      <div class="header-right">
+        <button id="save-state" type="button" aria-live="polite">Загрузка…</button>
+        <span id="account-email"></span>
+        <button id="logout" type="button">Выйти</button>
+      </div>
+    </header>
+    <div id="save-alert" role="alert" hidden></div>
+
+    <main id="viewport">
+      <canvas id="grid" aria-hidden="true"></canvas>
+      <div id="world"></div>
+      <canvas id="ink" tabindex="-1" aria-label="Слой рисования"></canvas>
+      <div id="brush-cursor" hidden></div>
+    </main>
+
+    <nav class="tools" aria-label="Добавить на доску">
+      <div class="tool-label">ИНСТРУМЕНТЫ</div>
+      <button data-draw-tool="hand" aria-pressed="true">
+        <span class="tool-icon"
+          ><img
+            class="icon"
+            src="assets/icons/move.svg"
+            width="20"
+            height="20"
+            alt=""
+            aria-hidden="true"
+            draggable="false" /></span
+        >Перемещение
+      </button>
+      <button data-draw-tool="pen" aria-pressed="false">
+        <span class="tool-icon"
+          ><img
+            class="icon"
+            src="assets/icons/pen.svg"
+            width="20"
+            height="20"
+            alt=""
+            aria-hidden="true"
+            draggable="false" /></span
+        >Карандаш
+      </button>
+      <button data-draw-tool="eraser" aria-pressed="false">
+        <span class="tool-icon"
+          ><img
+            class="icon"
+            src="assets/icons/eraser.svg"
+            width="20"
+            height="20"
+            alt=""
+            aria-hidden="true"
+            draggable="false" /></span
+        >Ластик
+      </button>
+      <hr />
+      <div class="tool-label">ДОБАВИТЬ</div>
+
+      <button data-add="note">
+        <span class="tool-icon"
+          ><img
+            class="icon"
+            src="assets/icons/note.svg"
+            width="20"
+            height="20"
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+        /></span>
+        Заметка
+      </button>
+      <button data-add="tasks" aria-label="Задачи">
+        <span class="tool-icon"
+          ><img
+            class="icon"
+            src="assets/icons/tasks.svg"
+            width="20"
+            height="20"
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+        /></span>
+        Задачи
+      </button>
+      <button data-add="link" aria-label="Ссылка">
+        <span class="tool-icon"
+          ><img
+            class="icon"
+            src="assets/icons/link.svg"
+            width="20"
+            height="20"
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+        /></span>
+        Ссылка
+      </button>
+      <button data-add="image" aria-label="Изображение">
+        <span class="tool-icon"
+          ><img
+            class="icon"
+            src="assets/icons/image.svg"
+            width="20"
+            height="20"
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+        /></span>
+        Изображение
+      </button>
+
+      <button data-add="calendar" aria-label="Календарь">
+        <span class="tool-icon"
+          ><img
+            class="icon"
+            src="assets/icons/calendar.svg"
+            width="20"
+            height="20"
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+        /></span>
+        Календарь
+      </button>
+      <button data-add="day" aria-label="Обзор дня">
+        <span class="tool-icon"
+          ><img
+            class="icon"
+            src="assets/icons/day.svg"
+            width="20"
+            height="20"
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+        /></span>
+        Обзор дня
+      </button>
+    </nav>
+
+    <aside class="navigation-panel" aria-label="Навигация по доске">
+      <details class="bookmarks" open>
+        <summary>ЗАКЛАДКИ</summary>
+        <div id="bookmark-list"></div>
+      </details>
+    </aside>
+
+    <section id="drawing-settings" aria-label="Настройки рисования" hidden>
+      <strong id="drawing-tool-name">Карандаш</strong>
+      <label id="brush-color-label"
+        >Цвет
+        <input id="brush-color" type="color" value="#315d48" aria-label="Цвет карандаша" />
+      </label>
+      <label for="brush-size">Диаметр</label>
+      <input
+        id="brush-size"
+        type="range"
+        min="1"
+        max="80"
+        value="4"
+        aria-label="Диаметр инструмента"
+      />
+      <output id="brush-size-value" for="brush-size">4 px</output>
+    </section>
+
+    <div class="zoom">
+      <button id="zoom-out" aria-label="Уменьшить">
+        <img
+          class="icon"
+          src="assets/icons/minus.svg"
+          width="20"
+          height="20"
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+        />
+      </button>
+      <button id="zoom-value" aria-label="Сбросить масштаб">100%</button>
+      <button id="zoom-in" aria-label="Увеличить">
+        <img
+          class="icon"
+          src="assets/icons/plus.svg"
+          width="20"
+          height="20"
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+        />
+      </button>
+      <span></span>
+      <button id="fit" aria-label="Показать всё">
+        <img
+          class="icon"
+          src="assets/icons/fit.svg"
+          width="20"
+          height="20"
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+        />
+      </button>
+    </div>
+
+    <input type="file" id="image-file" accept="image/*" hidden />
+    <div id="toast" role="status"></div>
+
+    <script src="js/ui/icons.js"></script>
+    <script src="js/ui/dom.js"></script>
+    <script src="js/widgets/planner.js"></script>
+    <script src="vendor/flatpickr/flatpickr.js"></script>
+    <script src="vendor/flatpickr/ru.js"></script>
+    <script src="js/widgets/calendar.js"></script>
+    <script src="js/widgets/notes.js"></script>
+    <script src="vendor/paper/paper-core.js"></script>
+    <script src="js/board/paper-paths.js"></script>
+    <script src="js/board/ink-renderer.js"></script>
+    <script src="js/board/ink.js"></script>
+    <script src="js/data/model.js"></script>
+    <script src="js/data/api.js"></script>
+    <script src="js/data/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/board/navigation.js"></script>
+    <script src="vendor/panzoom/panzoom.js"></script>
+    <script src="js/board/camera-input.js"></script>
+    <script src="js/board/camera.js"></script>
+    <script src="js/widgets/cards.js"></script>
+    <script src="js/widgets/metadata.js"></script>
+    <script src="js/board/items.js"></script>
+    <script src="vendor/interact/interact.js"></script>
+    <script src="js/board/interactions.js"></script>
+    <script src="js/data/images.js"></script>
+    <script src="js/app.js"></script>
+  </body>
 </html>

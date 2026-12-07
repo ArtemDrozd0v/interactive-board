@@ -1,0 +1,65 @@
+.tools {
+  position: absolute;
+  left: 26px;
+  top: 126px;
+  background: #fff;
+  border: 1px solid #e3e7df;
+  border-radius: 16px;
+  width: 190px;
+  padding: 20px 12px;
+  box-shadow: 0 8px 30px #263c3610;
+}
+.tool-label {
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  color: #9aab9c;
+  padding: 0 12px 13px;
+}
+.tools button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  font-size: 12px;
+  text-align: left;
+}
+.tools button:hover {
+  background: #f4f6ef;
+}
+.tool-icon {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  font-size: 18px;
+}
+.yellow {
+  background: #faf0b8;
+}
+.green {
+  background: #e0ebd3;
+}
+.blue {
+  background: #dce8f5;
+}
+.pink {
+  background: #f3dce3;
+}
+.plain {
+  background: #f0f2ec;
+}
+kbd {
+  margin-left: auto;
+  color: #a1aaa0;
+  font-size: 10px;
+}
+hr {
+  border: 0;
+  border-top: 1px solid #edf0e8;
+  margin: 14px 10px;
+}

@@ -1,0 +1,80 @@
+@media (max-height: 850px) and (min-width: 751px) {
+  .tools {
+    top: 94px;
+    padding: 12px;
+    max-height: calc(100vh - 175px);
+  }
+  .tools button {
+    padding: 6px 10px;
+  }
+  .tools hr {
+    margin: 8px 10px;
+  }
+  .tools .tool-label {
+    padding-bottom: 8px;
+  }
+}
+@media (max-width: 750px) {
+  header {
+    padding: 0 16px;
+    gap: 10px;
+    height: 65px;
+  }
+  .divider,
+  #save-state {
+    display: none;
+  }
+  .brand span {
+    font-size: 18px;
+  }
+  #board-title {
+    width: 95px;
+    font-size: 12px;
+  }
+  .header-right {
+    gap: 5px;
+  }
+  .header-right button {
+    padding: 7px;
+    font-size: 10px;
+  }
+  .avatar {
+    display: none;
+  }
+  #viewport {
+    top: 65px;
+  }
+  .tools {
+    top: auto;
+    bottom: 20px;
+    left: 12px;
+    width: 48px;
+    padding: 5px;
+    border-radius: 12px;
+  }
+  .tools button {
+    padding: 5px;
+    gap: 0;
+    font-size: 0;
+  }
+  .tool-icon {
+    flex-shrink: 0;
+  }
+  .tool-label,
+  kbd,
+  .tools hr {
+    display: none;
+  }
+  .zoom {
+    right: 12px;
+    bottom: 20px;
+  }
+  .zoom button {
+    padding: 7px;
+  }
+  .navigation-panel {
+    right: 12px;
+    bottom: 80px;
+    width: 180px;
+  }
+}
