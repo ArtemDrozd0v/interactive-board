@@ -1,7 +1,11 @@
 :root {
+  --text: #30343a;
+  --muted: #6b7178;
+  --line: #cdd1d6;
+  --accent: #315a83;
   font-family: Arial, system-ui, sans-serif;
-  color: #292d32;
-  background: #f5f6f7;
+  color: var(--text);
+  background: #f3f4f4;
 }
 * {
   box-sizing: border-box;
@@ -23,7 +27,7 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #32876a;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 header {

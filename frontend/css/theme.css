@@ -1,225 +1,86 @@
-:root {
-  font-size: 16px;
+:root { font-size: 14px; }
+.icon { display: inline-block; flex: 0 0 auto; vertical-align: middle; width: 18px; height: 18px; }
+.actions button, .bookmark-row button:not(.bookmark-go), .zoom button, .calendar-today {
+  display: inline-flex; align-items: center; justify-content: center;
 }
-.icon {
-  display: inline-block;
-  flex: 0 0 auto;
-  vertical-align: middle;
-  width: 20px;
-  height: 20px;
-}
-.actions button,
-.bookmark-row button:not(.bookmark-go),
-.zoom button,
-.calendar-today {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.actions .icon,
-.bookmark-row .icon,
-.widget-metadata .icon {
-  width: 16px;
-  height: 16px;
-}
-.metadata-summary .icon,
-.add-task .icon,
-.open-link .icon {
-  width: 16px;
-  height: 16px;
-  margin-right: 6px;
-}
-.open-link .icon {
-  margin-right: 0;
-  margin-left: 6px;
-}
-header {
-  height: 60px;
-  padding: 0 20px;
-  gap: 16px;
-  background: #fff;
-  border-color: #d7dadd;
-}
-.brand span {
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-#board-title {
-  font-size: 16px;
-  font-weight: 400;
-}
-#save-state {
-  color: #656b73;
-  font-size: 13px;
-}
-.header-right button {
-  font-size: 14px;
-  border-radius: 4px;
-  padding: 7px 12px;
-}
-#viewport {
-  inset: 60px 0 0;
-}
-.tools {
-  left: 16px;
-  top: 80px;
-  width: 190px;
-  padding: 10px;
-  max-height: calc(100vh - 160px);
-}
-.tools,
-.zoom,
-.bookmarks,
-#drawing-settings {
-  border-radius: 4px;
-  border-color: #d7dadd;
-  box-shadow: none;
-  background: #fff;
-}
-.tools button {
-  font-size: 14px;
-  padding: 7px 6px;
-  gap: 8px;
-  border-radius: 3px;
-}
-.tools button:hover,
-.bookmark-row button:hover {
-  background: #f0f1f3;
-}
-.tools button[aria-pressed='true'] {
-  background: #e8edf2;
-  font-weight: 400;
-}
-.tool-label {
-  color: #656b73;
-  font-size: 12px;
-  letter-spacing: 0;
-  padding: 4px 6px 8px;
-}
-.tool-icon {
-  background: transparent;
-  border-radius: 0;
-  width: 26px;
-  height: 26px;
-  color: #444b53;
-}
-kbd {
-  font-size: 12px;
-  color: #656b73;
-}
-hr {
-  border-color: #e4e6e8;
-  margin: 8px 0;
-}
-.card {
-  border-radius: 4px;
-  border-color: #cfd3d7;
-  box-shadow: none;
-}
-.card.selected {
-  outline: 2px solid #54728e;
-  outline-offset: 2px;
-}
-.card-header {
-  color: #646b73;
-  letter-spacing: 0;
-  font-size: 12px;
-  font-weight: 400;
-}
-.actions button {
-  opacity: 0.8;
-}
-.card-title {
-  font-size: 16px;
-  font-weight: 600;
-}
-.card textarea {
-  color: #343940;
-  font-size: 16px;
-  line-height: 1.5;
-}
-.task-row input[type='text'] {
-  font-size: 16px;
-  color: #343940;
-}
-.add-task,
-.open-link,
-.link-field {
-  font-size: 14px;
-}
-.metadata-summary,
-.widget-metadata label,
-.widget-metadata input {
-  font-size: 14px;
-  color: #5e6771;
-}
-.card .widget-description {
-  font-size: 14px;
-}
-.bookmarks summary {
-  font-size: 14px;
-  letter-spacing: 0;
-  font-weight: 400;
-}
-.empty-message,
-.bookmark-row button {
-  font-size: 14px;
-}
-.zoom #zoom-value {
-  font-size: 14px;
-}
-.day-date-label,
-.day-date {
-  font-size: 14px;
-}
-.day-link {
-  font-size: 16px;
-  color: #405c78;
-}
-.day-description {
-  font-size: 14px;
-  color: #656b73;
-}
-#drawing-settings {
-  top: 80px;
-  font-size: 14px;
-}
-#toast {
-  border-radius: 4px;
-  background: #343940;
-  font-size: 14px;
-}
+.actions .icon, .bookmark-row .icon, .widget-metadata .icon { width: 14px; height: 14px; }
+.metadata-summary .icon, .add-task .icon, .open-link .icon { width: 14px; height: 14px; margin-right: 5px; }
+.open-link .icon { margin-right: 0; margin-left: 5px; }
+header { height: 56px; padding: 0 16px; gap: 14px; background: #fff; border-color: var(--line); }
+.brand { color: var(--text); white-space: nowrap; }
+.brand span { font-size: 17px; font-weight: 600; letter-spacing: 0; }
+.divider { height: 18px; background: var(--line); }
+#board-title { width: 180px; font-size: 14px; font-weight: 400; color: var(--text); }
+.header-right { gap: 12px; }
+#save-state { font-size: 12px; color: var(--muted); margin-right: 0; }
+.header-right button { padding: 5px 10px; font-size: 13px; border: 1px solid #b9bfc6; border-radius: 2px; background: #f7f8f8; }
+.header-right button:hover { background: #eceef0; }
+#viewport { inset: 56px 0 0; }
+.tools { left: 12px; top: 68px; width: 168px; padding: 6px; max-height: calc(100dvh - 140px); }
+.tools, .zoom, .bookmarks, #drawing-settings { border-radius: 2px; border-color: var(--line); background: #fff; box-shadow: none; }
+.tools button { min-height: 32px; padding: 6px 8px; gap: 8px; font-size: 13px; border-radius: 2px; }
+.tools button:hover, .bookmark-row button:hover { background: #f0f1f2; }
+.tools button[aria-pressed='true'] { background: #e8ebee; font-weight: 400; }
+.tool-label { padding: 5px 8px 7px; color: var(--muted); font-size: 11px; letter-spacing: 0; }
+.tool-icon { width: 18px; height: 18px; background: none; border-radius: 0; }
+hr { margin: 6px 0; border-color: #e4e6e8; }
+.card { border: 1px solid #c5cbd1; border-radius: 2px; box-shadow: none; }
+.card.selected { outline: 1px solid #6484a4; outline-offset: 1px; }
+.card-header { height: 34px; padding: 5px 8px; gap: 6px; border-bottom: 1px solid #0000000c; color: var(--muted); letter-spacing: 0; }
+.card-grip { display: inline-flex; flex: 0 0 14px; color: #858c94; opacity: .65; }
+.card-grip .icon { width: 14px; height: 14px; }
+.card .card-title { flex: 1; min-width: 0; width: 0; padding: 2px; color: var(--text); font-size: 14px; font-weight: 600; }
+.card-header .actions { margin-left: 0; gap: 0; }
+.actions button { width: 23px; height: 23px; padding: 3px; border-radius: 2px; opacity: .7; }
+.actions button:hover { opacity: 1; background: #00000009; }
+.actions button[aria-pressed='true'] { color: var(--accent); }
+.card-content { padding: 9px 12px 12px; }
+.card textarea { color: var(--text); font-size: 14px; line-height: 1.5; }
+.card.note .note-text { padding: 10px 12px 12px; }
+.task-row { gap: 7px; padding: 7px 0; border-color: #e0e3e6; }
+.task-row input[type='checkbox'] { accent-color: var(--accent); }
+.task-row input[type='text'] { font-size: 14px; color: var(--text); }
+.add-task, .open-link, .link-field { font-size: 13px; }
+.add-task { color: #535b65; padding-top: 10px; }
+.link-field { border-color: #bec5cc; border-radius: 2px; background: #fff; }
+.open-link { color: var(--accent); margin-top: 10px; }
+.metadata-summary { padding: 7px 12px 4px; font-size: 12px; color: #6a7077; }
+.widget-metadata { padding: 6px 12px 10px; }
+.widget-metadata label, .widget-metadata input { font-size: 12px; color: var(--text); }
+.widget-metadata input { border-color: #bec5cc; border-radius: 2px; background: #fff; }
+.card .widget-description { font-size: 13px; border-color: #bec5cc; border-radius: 2px; background: #fff; }
+.navigation-panel { top: 68px; right: 12px; bottom: auto; width: 210px; max-height: calc(100dvh - 150px); }
+.bookmarks { padding: 10px; }
+.bookmarks summary { font-size: 12px; font-weight: 400; letter-spacing: 0; }
+#bookmark-list { margin-top: 8px; }
+.empty-message, .bookmark-row button { font-size: 13px; }
+.bookmark-row { border-color: #e4e6e8; }
+.bookmark-name { font-size: 13px; border-radius: 2px; }
+.zoom { right: 12px; bottom: 12px; padding: 2px; }
+.zoom button { min-width: 28px; height: 28px; padding: 5px; border-radius: 2px; }
+.zoom button:hover { background: #f0f1f2; }
+.zoom .icon { width: 16px; height: 16px; }
+.zoom #zoom-value { font-size: 12px; min-width: 48px; }
+.zoom span { background: var(--line); }
+.day-date-label, .day-date { font-size: 13px; }
+.day-date { border-color: #bec5cc; border-radius: 2px; background: #fff; }
+.day-link { font-size: 14px; font-weight: 400; color: var(--accent); }
+.day-entry { border-color: #e0e3e6; }
+.day-description { font-size: 13px; color: var(--muted); }
+#drawing-settings { top: 68px; right: 12px; width: 240px; padding: 12px; gap: 9px; font-size: 13px; }
+#brush-color { border-radius: 2px; border-color: var(--line); }
+#brush-size { accent-color: var(--accent); }
+#toast { padding: 8px 12px; border-radius: 2px; background: #343a42; font-size: 13px; }
 @media (max-width: 750px) {
-  header {
-    padding: 0 10px;
-    gap: 8px;
-  }
-  .brand span {
-    font-size: 16px;
-  }
-  #board-title {
-    width: 90px;
-    font-size: 14px;
-  }
-  .header-right button {
-    padding: 7px;
-    font-size: 13px;
-  }
-  .tools {
-    top: auto;
-    left: 10px;
-    bottom: 16px;
-    width: 48px;
-    padding: 5px;
-    max-height: calc(100dvh - 90px);
-  }
-  .tools button {
-    font-size: 0;
-    padding: 5px;
-    gap: 0;
-  }
-  #drawing-settings {
-    top: 72px;
-  }
+  header { height: 52px; padding: 0 10px; gap: 8px; }
+  .brand span { font-size: 15px; }
+  #board-title { width: 90px; font-size: 13px; }
+  .header-right { gap: 6px; }
+  .header-right button { padding: 5px 8px; font-size: 12px; }
+  #viewport { inset: 52px 0 0; }
+  .tools { top: auto; left: 8px; bottom: 12px; width: 42px; padding: 3px; max-height: calc(100dvh - 80px); }
+  .tools button { width: 34px; height: 34px; padding: 8px; font-size: 0; gap: 0; }
+  .navigation-panel { top: auto; right: 8px; bottom: 60px; width: 170px; }
+  .zoom { right: 8px; bottom: 12px; }
+  #drawing-settings { top: 60px; right: 8px; }
 }

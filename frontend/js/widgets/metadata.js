@@ -25,7 +25,7 @@
       function updateSummary() {
         summary.textContent = item.dueDate
           ? BoardPlanner.parseDate(item.dueDate).toLocaleDateString('ru-RU')
-          : 'Назначить дату и описание';
+          : 'Дата и описание';
         summary.prepend(BoardIcons.create('calendar'));
       }
 

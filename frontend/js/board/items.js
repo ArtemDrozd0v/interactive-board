@@ -62,10 +62,10 @@
         h: 220,
         title: {
           note: 'Заметка',
-          tasks: 'Мои задачи',
-          link: 'Полезная ссылка',
-          image: 'Моё изображение',
-          calendar: 'Месячный календарь',
+          tasks: 'Задачи',
+          link: 'Ссылка',
+          image: 'Изображение',
+          calendar: 'Календарь',
           day: 'Обзор дня',
         }[type],
       };
@@ -76,7 +76,7 @@
       if (type === 'tasks') {
         item.tasks = [
           {
-            text: 'Первая задача',
+            text: '',
             done: false,
           },
         ];
@@ -90,8 +90,8 @@
       }
       if (type === 'calendar') {
         item.month = BoardPlanner.dateKey().slice(0, 7);
-        item.w = 350;
-        item.h = 400;
+        item.w = 320;
+        item.h = 340;
       }
       if (type === 'day') {
         item.dayDate = BoardPlanner.dateKey();

@@ -72,7 +72,7 @@
       while (step < 18) {
         step *= 2;
       }
-      ctx.fillStyle = '#cfd2d6';
+      ctx.fillStyle = '#d7dade';
       ctx.beginPath();
       for (let x = ((camera.x % step) + step) % step; x < bounds.width; x += step) {
         for (let y = ((camera.y % step) + step) % step; y < bounds.height; y += step) {

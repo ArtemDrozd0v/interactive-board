@@ -78,15 +78,9 @@
       }
       card.onpointerdown = () => app.select(item.id);
       const header = el('div', 'card-header');
-      const labels = {
-        note: 'ЗАМЕТКА',
-        tasks: 'СПИСОК ЗАДАЧ',
-        link: 'ССЫЛКА',
-        image: 'ИЗОБРАЖЕНИЕ',
-        calendar: 'КАЛЕНДАРЬ',
-        day: 'ОБЗОР ДНЯ',
-      };
-      header.append(el('span', '', labels[item.type]));
+      const grip = el('span', 'card-grip');
+      grip.setAttribute('aria-hidden', 'true');
+      grip.append(BoardIcons.create('move'));
       const actions = el('div', 'actions');
       const bookmark = iconButton(
         item.bookmark ? 'star-filled' : 'star',
@@ -116,8 +110,6 @@
         );
       }
       actions.append(iconButton('close', 'Удалить', () => app.remove(item.id)));
-      header.append(actions);
-      card.append(header);
       const title = el('input', 'card-title');
       title.value = item.title;
       title.setAttribute('aria-label', 'Название карточки');
@@ -129,7 +121,8 @@
         }
         metadataChanged();
       };
-      card.append(title);
+      header.append(grip, title, actions);
+      card.append(header);
       if (BoardPlanner.contentTypes.includes(item.type)) {
         app.makeMetadata(item, card);
       }

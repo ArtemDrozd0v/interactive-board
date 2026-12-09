@@ -80,7 +80,7 @@
     BoardInk.migrate(board);
     return board;
   }
-  const palettes = ['#fff1b7', '#f2dfe5', '#e1ebdb', '#dceafa'];
+  const palettes = ['#fff6d8', '#f6e5e5', '#e7efdf', '#e5edf5'];
   const api = {
     uuid,
     initial,

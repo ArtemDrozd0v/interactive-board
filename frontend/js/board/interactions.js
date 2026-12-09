@@ -46,8 +46,8 @@
           app.resizeImage(item, card, width);
         }
       } else {
-        const minWidth = item.type === 'drawing' ? 1 : item.type === 'calendar' ? 290 : 190;
-        const minHeight = item.type === 'drawing' ? 1 : item.type === 'calendar' ? 380 : 120;
+        const minWidth = item.type === 'drawing' ? 1 : item.type === 'calendar' ? 280 : 190;
+        const minHeight = item.type === 'drawing' ? 1 : item.type === 'calendar' ? 320 : 120;
         item.w = Math.max(minWidth, width);
         card.style.width = item.w + 'px';
         if (item.type === 'note') {

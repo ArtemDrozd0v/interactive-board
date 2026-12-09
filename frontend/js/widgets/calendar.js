@@ -19,12 +19,12 @@
     }
 
     const calendar = flatpickr(input, {
-      locale: { ...flatpickr.l10ns.ru, scrollTitle: '', toggleTitle: '', rangeSeparator: ', ' },
+      locale: { ...flatpickr.l10ns.ru, monthAriaLabel: 'Месяц', scrollTitle: '', toggleTitle: '', rangeSeparator: ', ' },
       inline: true,
       appendTo: host,
       disableMobile: true,
       animate: false,
-      monthSelectorType: 'static',
+      monthSelectorType: 'dropdown',
       minDate: parseDate('0001-01-01'),
       maxDate: parseDate('9999-12-31'),
       prevArrow: BoardIcons.create('left').outerHTML,
